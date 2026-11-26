@@ -323,6 +323,38 @@ footer{background:var(--bg);border-top:1px solid var(--copper-border);padding:2.
 </head>
 <body>
 
+<!-- FRAUD WARNING NOTICE -->
+<div id="fraud-notice" style="background:#8b0000;color:#fff;padding:0;position:relative;z-index:300;font-family:'Noto Serif TC',serif;">
+  <div style="max-width:960px;margin:0 auto;padding:1.6rem 2rem;">
+    <div style="display:flex;align-items:flex-start;gap:1rem;">
+      <div style="font-size:2rem;line-height:1;flex-shrink:0;">⚠️</div>
+      <div style="flex:1;">
+        <div style="font-size:1.1rem;font-weight:700;letter-spacing:0.08em;margin-bottom:0.8rem;border-bottom:1px solid rgba(255,255,255,0.3);padding-bottom:0.6rem;">
+          【重要公告｜防詐騙警示】
+        </div>
+        <p style="margin:0 0 0.7rem;font-size:0.95rem;line-height:1.75;">
+          本公司近期發現有<strong>不明人士冒用本公司名義</strong>，以貸款專員名片及 LINE（ID：<strong>0973421199</strong>）向民眾接洽貸款事宜。
+        </p>
+        <p style="margin:0 0 0.7rem;font-size:0.95rem;line-height:1.75;">
+          經查，本公司並無此人員，該員出示之名片亦與本公司現使用之名片不同。況且，<strong>本公司並無經營代辦貸款業務</strong>。
+        </p>
+        <p style="margin:0 0 0.7rem;font-size:0.95rem;line-height:1.75;">
+          本公司已於民國115年11月25日至高雄市政府警察局鳳山分局忠孝派出所報案，並對該冒用本公司名義之不肖人士提起偽造文書告訴。
+        </p>
+        <p style="margin:0 0 1rem;font-size:0.95rem;line-height:1.75;background:rgba(255,255,255,0.12);padding:0.75rem 1rem;border-left:3px solid #ffd700;border-radius:0 4px 4px 0;">
+          🚨 <strong>提醒民眾：</strong>如遇自稱本公司人員者要求提供個人資料、證件、存摺、提款卡、抵押品或匯款，<strong>請勿提供</strong>，並請撥打 <strong>165 反詐騙專線</strong>或向警方查證。
+        </p>
+        <div style="font-size:0.85rem;color:rgba(255,255,255,0.75);text-align:right;">
+          中華民國115年11月26日　有豐資產管理股份有限公司　負責人 許友齡
+        </div>
+      </div>
+    </div>
+    <div style="text-align:right;margin-top:0.5rem;">
+      <button onclick="document.getElementById('fraud-notice').style.display='none'" style="background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);color:#fff;padding:0.3rem 0.9rem;font-size:0.8rem;cursor:pointer;border-radius:3px;letter-spacing:0.05em;">關閉公告</button>
+    </div>
+  </div>
+</div>
+
 <!-- TICKER -->
 <div class="ticker">
   <div class="ticker-track">
@@ -506,20 +538,15 @@ footer{background:var(--bg);border-top:1px solid var(--copper-border);padding:2.
   </div>
   <div>
     <div style="font-family:var(--mono);font-size:1rem;letter-spacing:0.18em;color:var(--copper-light);margin-bottom:1.5rem;text-transform:uppercase;font-weight:500">// Inquiry Form</div>
-    <form class="contact-form" name="ufo-inquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thank-you.html">
+    <form class="contact-form" name="ufo-inquiry" method="POST" data-netlify="true">
       <input type="hidden" name="form-name" value="ufo-inquiry">
-      <p hidden><label>Don't fill this out if you're human: <input name="bot-field"></label></p>
       <div class="f-row">
-        <div class="f-group"><label class="f-label">Name</label><input type="text" name="name" placeholder="Your Name" required></div>
+        <div class="f-group"><label class="f-label">Name</label><input type="text" name="name" placeholder="Your Name"></div>
         <div class="f-group"><label class="f-label">Phone</label><input type="tel" name="phone" placeholder="+886 900 000 000"></div>
-      </div>
-      <div class="f-row">
-        <div class="f-group"><label class="f-label">Email</label><input type="email" name="email" placeholder="you@example.com" required></div>
-        <div class="f-group"><label class="f-label">Company</label><input type="text" name="company" placeholder="Company Name (Optional)"></div>
       </div>
       <div class="f-group">
         <label class="f-label">Inquiry Type</label>
-        <select name="inquiry-type" required>
+        <select name="inquiry-type">
           <option value="" disabled selected>Select Inquiry Type</option>
           <option>Algorithmic Underwriting Inquiry</option>
           <option>Technology Licensing (UFO OS)</option>
@@ -529,11 +556,12 @@ footer{background:var(--bg);border-top:1px solid var(--copper-border);padding:2.
           <option>Other Inquiries</option>
         </select>
       </div>
-      <div class="f-group"><label class="f-label">Message</label><textarea name="message" placeholder="Please briefly describe your inquiry..." required></textarea></div>
+      <div class="f-group"><label class="f-label">Message</label><textarea name="message" placeholder="Please briefly describe your inquiry..."></textarea></div>
       <p class="f-note">We will respond within 1–2 business days. For immediate inquiries, please call 07 740 7373.</p>
       <button type="submit" class="f-submit">Submit Inquiry →</button>
-    </form>
+    </div>
   </div>
+</form>
 </section>
 
 <!-- FOOTER -->
